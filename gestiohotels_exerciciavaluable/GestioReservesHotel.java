@@ -35,7 +35,7 @@ public class GestioReservesHotel {
                     consultarDisponibilitat();
                     break;
                 case 4: 
-                    System.out.println("Consultar dades d'una reserva - sense fer");
+                    consultarDadesReserva(sc);
                     break;
                 case 5: 
                     System.out.println("Consultar reserves per tipus - sense fer");
@@ -171,6 +171,19 @@ public class GestioReservesHotel {
     System.out.println("Estandard: " + lliuresEstandard + " lliures, " + ocupadesEstandard + " ocupades");
     System.out.println("Suite: " + lliuresSuite + " lliures, " + ocupadesSuite + " ocupades");
     System.out.println("Deluxe: " + lliuresDeluxe + " lliures, " + ocupadesDeluxe + " ocupades");
+    }
+    public static void consultarDadesReserva(Scanner sc) {
+        System.out.print("Introdueix el codi de reserva (0 per a eixir): ");
+        int codi = sc.nextInt();
+        if (codi == 0) {
+            System.out.println("Sortint...");
+            return;
+        }
+        if (!reserves.containsKey(codi)) {
+            System.out.println("Codi de reserva no trobat.");
+            return;
+        }
+       System.out.println("Codi " + codi + ": " + reserves.get(codi));
     }
     public static void inicialitzarPreus() {
         preusHabitacions.put("Estandard", 50.0);
