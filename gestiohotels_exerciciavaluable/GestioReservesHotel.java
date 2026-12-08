@@ -29,7 +29,7 @@ public class GestioReservesHotel {
                     reservarHabitacio(sc);
                     break; 
                 case 2:
-                    System.out.println("Alliberar - sense fer");
+                    alliberarHabitacio(sc);
                     break;
                 case 3: 
                     System.out.println("Consultar disponibilitat - sense fer");
@@ -139,6 +139,24 @@ public class GestioReservesHotel {
         System.out.println("Reserva realitzada" );
         System.out.println("Codi de reserva: " + codi);
         System.out.println("Preu total: " + String.format("%.2f", preuTotal) + "€");
+    }
+    public static void alliberarHabitacio(Scanner sc) {
+        System.out.print("Introdueix el codi de reserva (0 per a eixir): ");
+        int codi = sc.nextInt();
+        if (codi == 0) {
+            System.out.println("Sortint...");
+            return;
+        }
+        if (!reserves.containsKey(codi)) {
+            System.out.println("Codi de reserva no trobat.");
+            return;
+        }
+        String tipus = tipusReserves.get(codi);
+        reserves.remove(codi);
+        preusReserves.remove(codi);
+        tipusReserves.remove(codi);
+        disponibilitat.put(tipus, disponibilitat.get(tipus) + 1);
+        System.out.println("Reserva amb codi " + codi + " alliberada correctament.");
     }
 
     public static void inicialitzarPreus() {
