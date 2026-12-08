@@ -32,7 +32,7 @@ public class GestioReservesHotel {
                     alliberarHabitacio(sc);
                     break;
                 case 3: 
-                    System.out.println("Consultar disponibilitat - sense fer");
+                    consultarDisponibilitat();
                     break;
                 case 4: 
                     System.out.println("Consultar dades d'una reserva - sense fer");
@@ -158,7 +158,20 @@ public class GestioReservesHotel {
         disponibilitat.put(tipus, disponibilitat.get(tipus) + 1);
         System.out.println("Reserva amb codi " + codi + " alliberada correctament.");
     }
+    public static void consultarDisponibilitat() {
+     int lliuresEstandard = disponibilitat.get("Estandard");
+    int ocupadesEstandard = CAPACITAT_ESTANDARD - lliuresEstandard;
 
+    int lliuresSuite = disponibilitat.get("Suite");
+    int ocupadesSuite = CAPACITAT_SUITE - lliuresSuite;
+
+    int lliuresDeluxe = disponibilitat.get("Deluxe");
+    int ocupadesDeluxe = CAPACITAT_DELUXE - lliuresDeluxe;
+
+    System.out.println("Estandard: " + lliuresEstandard + " lliures, " + ocupadesEstandard + " ocupades");
+    System.out.println("Suite: " + lliuresSuite + " lliures, " + ocupadesSuite + " ocupades");
+    System.out.println("Deluxe: " + lliuresDeluxe + " lliures, " + ocupadesDeluxe + " ocupades");
+    }
     public static void inicialitzarPreus() {
         preusHabitacions.put("Estandard", 50.0);
         preusHabitacions.put("Suite", 100.0);
