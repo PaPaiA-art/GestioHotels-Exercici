@@ -38,7 +38,7 @@ public class GestioReservesHotel {
                     consultarDadesReserva(sc);
                     break;
                 case 5: 
-                    System.out.println("Consultar reserves per tipus - sense fer");
+                    consultarReservesPerTipus(sc);
                     break;
                 case 6:
                     System.out.println("Sortint del sistema...");
@@ -184,6 +184,39 @@ public class GestioReservesHotel {
             return;
         }
        System.out.println("Codi " + codi + ": " + reserves.get(codi));
+    }
+    public static void consultarReservesPerTipus(Scanner sc) {
+        System.out.println("Tipus disponibles: ");
+        System.out.println("1.Estàndard");
+        System.out.println("2.Suite");
+        System.out.println("3.Deluxe");
+        System.out.println("0.Sortir");
+        System.out.print("Tria tipus: ");
+        int opcioTipus = sc.nextInt();
+        if (opcioTipus == 0) {
+            return;
+        }
+        String tipus = "";
+        if (opcioTipus == 1) {  
+            tipus = "Estandard";
+        } else if (opcioTipus == 2) {
+            tipus = "Suite";
+        } else if (opcioTipus == 3) {
+            tipus = "Deluxe";
+        } else {
+            System.out.println("Opció no vàlida.");
+            return;
+        }
+        boolean trobat = false;
+        for (int codi : tipusReserves.keySet()) {
+            if (tipusReserves.get(codi).equals(tipus)) {
+                System.out.println("Codi " + codi + ": " + reserves.get(codi));
+                trobat = true;  
+            }
+        }
+        if (!trobat) {
+            System.out.println("No hi ha reserves per aquest tipus.");
+        }
     }
     public static void inicialitzarPreus() {
         preusHabitacions.put("Estandard", 50.0);
