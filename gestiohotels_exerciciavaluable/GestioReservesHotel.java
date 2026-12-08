@@ -88,7 +88,7 @@ public class GestioReservesHotel {
         }
 
         if (disponibilitat.get(tipus) <= 0) {
-            System.out.println("No hi ha habitacions disponibles");
+            System.out.println("No queden habitacions disponibles");
             return;
         }
 
@@ -130,13 +130,13 @@ public class GestioReservesHotel {
             codi = 100 + (int)(Math.random() * 900);
         } while (reserves.containsKey(codi));
       
-        String dades = "Tipus: " + tipus + " | Serveis: " + serveisDisponibles + " | Preu total: " + preuTotal + "€";
+        String dades = "Tipus: " + tipus + " | Serveis: " + serveisDisponibles + " | Preu total: " + String.format("%.2f", preuTotal) + "€";
         reserves.put(codi, dades);
         preusReserves.put(codi, preuTotal);
         tipusReserves.put(codi, tipus);
         disponibilitat.put(tipus, disponibilitat.get(tipus) - 1);
 
-        System.out.println("Reserva realitzada" );
+        System.out.println("Reserva creada.");
         System.out.println("Codi de reserva: " + codi);
         System.out.println("Preu total: " + String.format("%.2f", preuTotal) + "€");
     }
@@ -183,7 +183,7 @@ public class GestioReservesHotel {
             System.out.println("Codi de reserva no trobat.");
             return;
         }
-       System.out.println("Codi " + codi + ": " + reserves.get(codi));
+       System.out.println("Codi de reserva: " + codi + " " + reserves.get(codi));
     }
     public static void consultarReservesPerTipus(Scanner sc) {
         System.out.println("Tipus disponibles: ");
@@ -210,7 +210,7 @@ public class GestioReservesHotel {
         boolean trobat = false;
         for (int codi : tipusReserves.keySet()) {
             if (tipusReserves.get(codi).equals(tipus)) {
-                System.out.println("Codi " + codi + ": " + reserves.get(codi));
+                System.out.println("Codi de reserva: " + codi + " " + reserves.get(codi));
                 trobat = true;  
             }
         }
