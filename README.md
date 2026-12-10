@@ -174,3 +174,5 @@ revisarà personalment el teu codi al repositori.
   indicar-ho: es pot detectar revisiant l'historial de commits.
 - El codi ha de compilar sense errors amb `javac -encoding UTF-8`.
 - Fes commits clars i periòdics (millora l'avaluació del codi).
+
+Validació per al panell
